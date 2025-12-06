@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:h1d023072_tugas8/ui/registrasi_page.dart';
-import 'package:h1d023072_tugas8/ui/produk_page.dart';
+import 'package:tokokita/ui/registrasi_page.dart';
+import 'package:tokokita/ui/produk_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);

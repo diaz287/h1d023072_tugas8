@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:h1d023072_tugas8/model/produk.dart';
+import 'package:tokokita/model/produk.dart';
 
 class ProdukForm extends StatefulWidget {
   Produk? produk;

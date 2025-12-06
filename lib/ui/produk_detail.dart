@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:h1d023072_tugas8/model/produk.dart';
-import 'package:h1d023072_tugas8/ui/produk_form.dart';
-import 'package:h1d023072_tugas8/ui/produk_page.dart';
-import 'package:h1d023072_tugas8/bloc/produk_bloc.dart';
-import 'package:h1d023072_tugas8/widget/warning_dialog.dart';
+import 'package:tokokita/model/produk.dart';
+import 'package:tokokita/ui/produk_form.dart';
+import 'package:tokokita/ui/produk_page.dart' hide ProdukForm;
+import 'package:tokokita/bloc/produk_bloc.dart';
+import 'package:tokokita/widget/warning_dialog.dart';
 
 class ProdukDetail extends StatefulWidget {
   Produk? produk;
@@ -82,21 +82,35 @@ class _ProdukDetailState extends State<ProdukDetail> {
     AlertDialog alertDialog = AlertDialog(
       content: const Text("Yakin ingin menghapus data ini?"),
       actions: [
+        //tombol hapus
         OutlinedButton(
           child: const Text("Ya"),
           onPressed: () {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const ProdukPage()),
+            ProdukBloc.deleteProduk(id: int.parse(widget.produk!.id!)).then(
+              (value) => {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => const ProdukPage()),
+                ),
+              },
+              onError: (error) {
+                showDialog(
+                  context: context,
+                  builder: (BuildContext context) => const WarningDialog(
+                    description: "Hapus gagal, silahkan coba lagi",
+                  ),
+                );
+              },
             );
           },
         ),
+        //tombol batal
         OutlinedButton(
           child: const Text("Batal"),
+
           onPressed: () => Navigator.pop(context),
         ),
       ],
     );
-    showDialog(context: context, builder: (context) => alertDialog);
+    showDialog(builder: (context) => alertDialog, context: context);
   }
 }
